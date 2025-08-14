@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>Pantalla del Público</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous" />
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #fff;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+    }
+
+    /* Animación de fondo */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+      animation: backgroundMove 20s linear infinite;
+    }
+
+    @keyframes backgroundMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(10px, 10px); }
+    }
+
+    .header {
+      backdrop-filter: blur(10px);
+      text-align: center;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 10;
+    }
+
+    .header h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      margin: 0;
+    }
+
+    .header .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.8;
+      margin-top: 0.5rem;
+    }
+
+    .main-content {
+      position: relative;
+      z-index: 10;
+    }
+
+    .ticket-actual {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+      border-radius: 25px;
+      padding: 3rem;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(238, 90, 82, 0.3);
+      position: relative;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .ticket-actual::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .ticket-actual-header {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      opacity: 0.9;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ticket-actual-numero {
+      font-size: 5rem;
+      font-weight: bold;
+      display: block;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 2;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .ticket-actual-nombre {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin: 1rem 0;
+      position: relative;
+      z-index: 2;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .ticket-actual-escritorio {
+      font-size: 1.5rem;
+      opacity: 0.9;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tickets-cola {
+      margin-top: 2rem;
+    }
+
+    .cola-header {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 2rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+
+    .ticket-secundario {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .ticket-secundario:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .ticket-secundario-numero {
+      font-size: 2.5rem;
+      font-weight: bold;
+      display: block;
+      color: #4fc3f7;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .ticket-secundario-nombre {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0.8rem 0;
+      color: #fff;
+    }
+
+    .ticket-secundario-escritorio {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .no-tickets {
+      text-align: center;
+      padding: 3rem;
+      font-size: 1.5rem;
+      opacity: 0.7;
+    }
+
+    .status-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.1rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .time {
+      font-weight: bold;
+      color: #4fc3f7;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 { font-size: 2rem; }
+      .ticket-actual-numero { font-size: 4rem; }
+      .ticket-actual-nombre { font-size: 1.8rem; }
+      .main-content { padding: 2rem 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h1>🎫 Lista de espera</h1>
+    <div class="subtitle">Pantalla de Información</div>
+  </div>
+
+  <div class="main-content">
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="ticket-actual">
+          <div class="ticket-actual-header">🔔 AHORA ATENDIENDO</div>
+          <span id="lblTicket1" class="ticket-actual-numero">---</span>
+          <div id="lblNombre1" class="ticket-actual-nombre">Esperando...</div>
+          <div id="lblEscritorio1" class="ticket-actual-escritorio">---</div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="tickets-cola">
+          <div class="cola-header">📋 Próximos en la lista</div>
+            <div class="ticket-secundario">
+              <span id="lblTicket2" class="ticket-secundario-numero">---</span>
+              <div id="lblNombre2" class="ticket-secundario-nombre">---</div>
+              <div id="lblEscritorio2" class="ticket-secundario-escritorio">En espera</div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <span id="totalEnCola">0 tickets en cola</span> • 
+    <span class="time" id="currentTime"></span>
+  </div>
+
+  <script src="./js/publico.js"></script>
+</body>
+
+</html>

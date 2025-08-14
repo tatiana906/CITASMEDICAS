@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Programa de Colas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .card-custom {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-custom {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 1rem 2rem;
+            margin: 0.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            color: white;
+            text-decoration: none;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 10px;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: white;
+            box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.25);
+        }
+
+        .stats-card {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">🎫 Sistema de Gestión de Colas</h1>
+        <p class="lead">Administre eficientemente las colas de atención</p>
+        <hr style="border-color: rgba(255,255,255,0.3);">
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card-custom">
+                <h4 class="mb-4">🏢 Panel Principal</h4>
+                <div class="d-grid gap-3">
+                    <a class="btn btn-custom text-center" href="publico.html">
+                        📺 Pantalla Pública
+                        <small class="d-block">Visualización para clientes</small>
+                    </a>
+                    <a class="btn btn-custom text-center" href="nuevo-ticket.html">
+                        🎟️ Generar Tickets
+                        <small class="d-block">Crear nuevos tickets de cola</small>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card-custom">
+                <h4 class="mb-4">💼 Acceso a Escritorio</h4>
+                <form action="escritorio.html" method="GET">
+                    <div class="mb-3">
+                        <input name="escritorio" 
+                               type="text" 
+                               class="form-control form-control-lg" 
+                               placeholder="Número de escritorio (ej: 1, 2, A, B)" 
+                               autofocus 
+                               required
+                               pattern="[A-Za-z0-9]+"
+                               title="Solo números y letras">
+                    </div>
+                    <button type="submit" class="btn btn-custom w-100">
+                        🚪 Ingresar al Escritorio
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card-custom stats-card">
+                <div class="stat-number" id="totalTickets">0</div>
+                <div>Tickets Generados</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-custom stats-card">
+                <div class="stat-number" id="ticketsEnCola">0</div>
+                <div>En Cola</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-custom stats-card">
+                <div class="stat-number" id="ticketsAtendidos">0</div>
+                <div>Atendidos</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <button class="btn btn-outline-light btn-sm" onclick="limpiarSistema()" style="opacity: 0.7;">
+            🧹 Limpiar Sistema (Solo Admin)
+        </button>
+    </div>
+
+    <script>
+        function actualizarEstadisticas() {
+            const ultimoTicket = localStorage.getItem('ultimoTicket') || 0;
+            const colaTickets = JSON.parse(localStorage.getItem('colaTickets') || '[]');
+            const ticketsAtendidos = JSON.parse(localStorage.getItem('ticketsAtendidos') || '[]');
+
+            document.getElementById('totalTickets').textContent = ultimoTicket;
+            document.getElementById('ticketsEnCola').textContent = colaTickets.length;
+            document.getElementById('ticketsAtendidos').textContent = ticketsAtendidos.length;
+        }
+
+        function limpiarSistema() {
+            if (confirm('⚠️ Esta acción eliminará todos los datos del sistema.\n¿Está seguro de continuar?')) {
+                localStorage.removeItem('ultimoTicket');
+                localStorage.removeItem('colaTickets');
+                localStorage.removeItem('ticketsAtendidos');
+                alert('✅ Sistema limpiado correctamente');
+                actualizarEstadisticas();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            actualizarEstadisticas();
+            setInterval(actualizarEstadisticas, 2000);
+        });
+    </script>
+</body>
+
+</html>
